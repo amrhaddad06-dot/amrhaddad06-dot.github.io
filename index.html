@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amr Haddad | Portfolio</title>
+  <meta name="description" content="Portfolio d'Amr Haddad, étudiant en cycle ingénieur informatique à l'Université Mundiapolis : web 360°, réseaux, Java, Python et PostgreSQL.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&family=JetBrains+Mono&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Le réseau de neurones est dessiné ici par script.js -->
+  <canvas id="reseau" aria-hidden="true"></canvas>
+
+  <!-- Menu : chaque lien descend vers une section de la page -->
+  <header>
+    <a class="nom" href="#accueil">Amr Haddad</a>
+    <nav>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#parcours">Parcours</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Accueil : chaque lien "neurone" est un point du réseau -->
+    <section id="accueil">
+      <div id="n-amr">
+        <h1>Amr Haddad</h1>
+        <p>
+          Étudiant en 1ère année du cycle ingénieur informatique à l'Université
+          Mundiapolis de Casablanca. Je relie le web, les réseaux et les données.
+        </p>
+      </div>
+
+      <a class="neurone projet" id="n-360" href="#mundiapolis360">Mundiapolis360</a>
+      <a class="neurone projet" id="n-chat" href="#chat">Chat du Campus</a>
+      <a class="neurone projet" id="n-vols" href="#vols">Gestion des vols</a>
+      <a class="neurone" id="n-parcours" href="#parcours">Parcours</a>
+      <a class="neurone" id="n-contact" href="#contact">Contact</a>
+      <a class="neurone competence" id="n-webgl" href="#competences">WebGL</a>
+      <a class="neurone competence" id="n-voix" href="#competences">Voix</a>
+      <a class="neurone competence" id="n-java" href="#competences">Java</a>
+      <a class="neurone competence" id="n-tcp" href="#competences">Réseaux</a>
+      <a class="neurone competence" id="n-python" href="#competences">Python</a>
+      <a class="neurone competence" id="n-sql" href="#competences">SQL</a>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+      <h2>Projets</h2>
+
+      <!-- Projet principal : il prend toute la largeur -->
+      <article class="principal" id="mundiapolis360">
+        <h3>Mundiapolis360</h3>
+        <p class="intro">
+          Visiter le campus avant d'y arriver : une visite à 360° dans le
+          navigateur, avec Amira, une guide virtuelle qui parle et qui emmène
+          le visiteur au bon endroit.
+        </p>
+        <video controls muted playsinline preload="none" poster="videos/mundiapolis360.jpg" src="videos/mundiapolis360.mp4"></video>
+
+        <div class="colonnes">
+          <div>
+            <h4>La visite à 360°</h4>
+            <ul>
+              <li><b>49 panoramas</b> reliés par <b>90 passages</b> : labos, bibliothèque, amphithéâtre, piscine.</li>
+              <li><b>Marzipano et WebGL</b> affichent chaque image en plusieurs niveaux de détail, pour charger vite.</li>
+              <li><b>Un plan du campus</b> ouvre directement le lieu choisi.</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Amira, la guide virtuelle</h4>
+            <ul>
+              <li><b>Elle agit sur la visite :</b> sa réponse contient un lieu, et un bouton y transporte le visiteur.</li>
+              <li><b>Elle garde le contexte :</b> les 20 derniers messages accompagnent chaque question.</li>
+              <li><b>Trois langues :</b> français, anglais et arabe, détectées automatiquement.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h4>Le trajet d'une question posée à voix haute</h4>
+        <ol class="trajet">
+          <li><b>Micro</b>La voix est enregistrée</li>
+          <li><b>Whisper</b>Elle devient du texte</li>
+          <li><b>Chatbot</b>Il répond et choisit un lieu</li>
+          <li><b>Synthèse vocale</b>La réponse devient du son</li>
+          <li><b>Avatar 3D</b>Ses lèvres suivent la voix</li>
+        </ol>
+
+        <p class="outils">JavaScript, Marzipano, WebGL, Three.js, TalkingHead, Whisper, fonctions Netlify</p>
+        <p class="equipe">Avec Marouane Chaib</p>
+        <a class="bouton" href="https://mundiapolis-360.netlify.app">Visiter le campus</a>
+      </article>
+
+      <article id="chat">
+        <div>
+          <video controls muted playsinline preload="none" poster="videos/chat.jpg" src="videos/chat.mp4"></video>
+          <p class="equipe">Reconstitution animée du fonctionnement</p>
+        </div>
+        <div>
+          <h3>Chat du Campus</h3>
+          <p>Une messagerie pour deux personnes sur le même réseau local, sans Internet et sans serveur central.</p>
+          <ul>
+            <li><b>UDP</b> trouve l'autre PC grâce à un code de 4 caractères.</li>
+            <li><b>TCP</b> transporte la discussion avec un protocole maison : HELLO, SEND, EDIT, DELETE.</li>
+            <li><b>Un identifiant UUID</b> par message permet de modifier le bon message des deux côtés.</li>
+            <li><b>Des threads</b> gardent l'interface fluide pendant que le réseau travaille.</li>
+          </ul>
+          <p class="outils">Java, JavaFX, CSS, sockets TCP et UDP</p>
+          <p class="equipe">En binôme avec Mohamed Yahya Khairoune</p>
+          <a href="https://github.com/MohamedYahya21/Chat-java-">Voir le code sur GitHub</a>
+        </div>
+      </article>
+
+      <article id="vols">
+        <div>
+          <video controls muted playsinline preload="none" poster="videos/vols.jpg" src="videos/vols.mp4"></video>
+        </div>
+        <div>
+          <h3>Gestion des vols</h3>
+          <p>Un site de réservation où l'administrateur, la compagnie, le client et l'opérateur ont chacun leur menu.</p>
+          <ul>
+            <li><b>19 tables</b> reliées par des clés étrangères : vols, avions, billets, paiements.</li>
+            <li><b>Requêtes paramétrées</b> pour éviter les injections SQL.</li>
+            <li><b>Siège déjà pris ?</b> La réservation est refusée.</li>
+            <li><b>Vol impossible ?</b> PostgreSQL le bloque avec ses contraintes :</li>
+          </ul>
+<pre><code>CHECK (id_aeroport_depart &lt;&gt; id_aeroport_arrivee),
+CHECK (arrivee_prevue &gt; depart_prevu)</code></pre>
+          <p class="outils">Python, Streamlit, PostgreSQL</p>
+          <p class="equipe">Projet en équipe de trois</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- Compétences : chaque compétence est liée à un projet -->
+    <section id="competences">
+      <h2>Compétences</h2>
+      <dl>
+        <dt>Web et 3D</dt>
+        <dd>JavaScript, WebGL, Marzipano, Three.js <small>Mundiapolis360</small></dd>
+        <dt>Voix et chatbot</dt>
+        <dd>Reconnaissance vocale, synthèse vocale, appels d'API <small>Mundiapolis360</small></dd>
+        <dt>Java</dt>
+        <dd>JavaFX, programmation orientée objet, threads <small>Chat du Campus</small></dd>
+        <dt>Réseaux</dt>
+        <dd>TCP, UDP, sockets, conception d'un protocole <small>Chat du Campus, badge Cisco</small></dd>
+        <dt>Python</dt>
+        <dd>Streamlit, sessions, gestion des rôles <small>Gestion des vols</small></dd>
+        <dt>Bases de données</dt>
+        <dd>PostgreSQL, clés étrangères, contraintes, jointures <small>Gestion des vols</small></dd>
+      </dl>
+    </section>
+
+    <!-- Formation, certification et langues -->
+    <section id="parcours">
+      <h2>Parcours</h2>
+      <dl>
+        <dt>Formation</dt>
+        <dd>Cycle ingénieur informatique, 1ère année <small>Université Mundiapolis, Casablanca</small></dd>
+        <dt>Certification</dt>
+        <dd>Networking Basics <small>Cisco Networking Academy</small></dd>
+        <dt>Langues</dt>
+        <dd>Arabe, français, anglais</dd>
+      </dl>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Créons une connexion</h2>
+      <p class="intro">Une question sur un projet, ou une opportunité à me proposer ? Écrivez-moi.</p>
+      <a class="bouton" href="https://www.linkedin.com/in/amr-haddad-a16577411/">M'écrire sur LinkedIn</a>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
